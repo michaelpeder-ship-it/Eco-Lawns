@@ -1,8 +1,7 @@
-name: Deploy to GitHub Pages
+name: Deploy holding site to GitHub Pages
 
+# Manual only: nothing publishes until the owner runs this workflow.
 on:
-  push:
-    branches: ["claude/ecolawnsco-enhancements-Lu6xZ"]
   workflow_dispatch:
 
 permissions:
@@ -30,7 +29,7 @@ jobs:
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: "public"
 
       - name: Deploy to GitHub Pages
         id: deployment
