@@ -101,7 +101,7 @@ If you were unable to reach this site recently, thank you for your patience.
 <script>
 (function(){
   var TO="info@ecolawnsco.com";
-  var ENDPOINT=""; // Google Apps Script web app URL; empty means email-app fallback
+  var ENDPOINT="https://script.google.com/macros/s/AKfycbzCTslSoANUXSgLPpj_HWS6wUngXhfxEzwua1cs0O_UDYbFHhdvYMbYRL4Q5skl1Z9s/exec"; // Google Apps Script web app URL; empty means email-app fallback
   var f=document.getElementById("estimateForm"),msg=document.getElementById("formMsg");
   function mailto(d,services){
     var body="Name: "+d.get("name")+"\nService address: "+d.get("address")+"\nPhone: "+d.get("phone")+"\nEmail: "+d.get("email")+"\nServices: "+services.join(", ")+"\nNotes: "+d.get("notes")+"\n";
