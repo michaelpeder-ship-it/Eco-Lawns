@@ -7,7 +7,7 @@
 <meta name="description" content="Eco Lawns provides lawn mowing, landscape maintenance, mulch and topsoil delivery, robotic mowing and snow removal in Ann Arbor and the surrounding area. Request an estimate today.">
 <link rel="canonical" href="https://ecolawnsco.com/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"Eco Lawns LLC","url":"https://ecolawnsco.com/","telephone":"+17348002626","email":"info@ecolawnsco.com","areaServed":"Ann Arbor, Michigan and surrounding area","description":"Lawn mowing, landscape maintenance, mulch and topsoil delivery, robotic mowing and snow removal for residential and commercial properties."}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Eco Lawns LLC","url":"https://ecolawnsco.com/","email":"info@ecolawnsco.com","areaServed":"Ann Arbor, Michigan and surrounding area","description":"Lawn mowing, landscape maintenance, mulch and topsoil delivery, robotic mowing and snow removal for residential and commercial properties."}
 </script>
 <style>
 :root{--green:#2f6b3a;--dark:#173a20;--light:#f4f8f2;--text:#1d2a1f}
@@ -28,6 +28,14 @@ h3{color:var(--dark);margin-top:0}
 ul.services{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 ul.services li{background:var(--light);border-radius:8px;padding:16px;font-weight:600}
 .notice{background:#fffbea;border:1px solid #ecd98a;border-radius:8px;padding:14px 18px;margin:0 auto;max-width:960px}
+.est{display:grid;gap:14px;max-width:640px}
+.est label{display:grid;gap:4px;font-weight:600}
+.est input[type=text],.est input[type=tel],.est input[type=email],.est textarea{font:inherit;padding:10px;border:1px solid #9bb09d;border-radius:6px;width:100%}
+.est fieldset{border:1px solid #9bb09d;border-radius:6px;padding:10px 14px;display:grid;gap:6px}
+.est .chk{display:flex;align-items:center;gap:8px;font-weight:400}
+.req{color:#b3261e}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+#formMsg{margin:0;font-weight:600}
 footer{background:var(--dark);color:#cfe0cf;padding:24px 20px;text-align:center;font-size:.95rem}
 footer a{color:#fff}
 </style>
@@ -35,13 +43,12 @@ footer a{color:#fff}
 <body>
 <header><div class="wrap">
 <h1>Eco Lawns</h1>
-<a href="tel:+17348002626">Call (734) 800-2626</a>
 </div></header>
 
 <div class="hero">
 <h2>We are open and taking requests.</h2>
-<p>Our website is being rebuilt. In the meantime, you can reach us directly for estimates, service questions and billing.</p>
-<a class="btn" href="mailto:info@ecolawnsco.com?subject=Estimate%20request&amp;body=Name%3A%0AService%20address%3A%0APhone%3A%0AService%20needed%3A%0A">Request an estimate</a>
+<p>Our website is being rebuilt. In the meantime, you can request an estimate below or email us.</p>
+<a class="btn" href="#estimate">Request an estimate</a>
 </div>
 
 <section><div class="wrap">
@@ -56,11 +63,54 @@ footer a{color:#fff}
 <p>We serve residential and commercial properties in Ann Arbor and the surrounding area.</p>
 </div></section>
 
+<section id="estimate"><div class="wrap">
+<h3>Request an estimate</h3>
+<p>Tell us about your property and what you need. We typically respond within 1 business day.</p>
+<form id="estimateForm" class="est" novalidate>
+<div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<label>Name <span class="req">*</span><input type="text" name="name" required autocomplete="name"></label>
+<label>Service address <span class="req">*</span><input type="text" name="address" required autocomplete="street-address" placeholder="Street, city, ZIP"></label>
+<label>Phone number<input type="tel" name="phone" autocomplete="tel"></label>
+<label>Email <span class="req">*</span><input type="email" name="email" required autocomplete="email"></label>
+<fieldset>
+<legend>Services you are interested in <span class="req">*</span></legend>
+<label class="chk"><input type="checkbox" name="service" value="Lawn mowing and lawn care"> Lawn mowing and lawn care</label>
+<label class="chk"><input type="checkbox" name="service" value="Landscape maintenance"> Landscape maintenance</label>
+<label class="chk"><input type="checkbox" name="service" value="Bulk mulch and topsoil delivery"> Bulk mulch and topsoil delivery</label>
+<label class="chk"><input type="checkbox" name="service" value="Fall cleanup"> Fall cleanup</label>
+<label class="chk"><input type="checkbox" name="service" value="Automated robotic mowing"> Automated robotic mowing</label>
+<label class="chk"><input type="checkbox" name="service" value="Snow removal"> Snow removal</label>
+</fieldset>
+<label>Notes<textarea name="notes" rows="5" placeholder="Anything we should know: property size, timing, gate codes are not needed here."></textarea></label>
+<button type="submit" class="btn" style="border:0;cursor:pointer;font-size:1rem">Send request</button>
+<p id="formMsg" role="status" aria-live="polite"></p>
+</form>
+</div></section>
+
 <section><div class="notice">
-<strong>Contact us:</strong> call <a href="tel:+17348002626">(734) 800-2626</a> or email <a href="mailto:info@ecolawnsco.com">info@ecolawnsco.com</a>. We typically respond within 1 business day.
+<strong>Contact us:</strong> email <a href="mailto:info@ecolawnsco.com">info@ecolawnsco.com</a>. We typically respond within 1 business day.
 If you were unable to reach this site recently, thank you for your patience.
 </div></section>
 
 <footer>&copy; 2026 Eco Lawns LLC &middot; Ann Arbor, Michigan</footer>
+<script>
+(function(){
+  var TO="info@ecolawnsco.com";
+  var f=document.getElementById("estimateForm"),msg=document.getElementById("formMsg");
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var d=new FormData(f);
+    if(d.get("website")){return;}
+    var services=d.getAll("service");
+    if(!d.get("name").trim()||!d.get("address").trim()||!d.get("email").trim()||!f.email.checkValidity()||services.length===0){
+      msg.textContent="Please fill in your name, service address, a valid email, and choose at least one service.";
+      return;
+    }
+    var body="Name: "+d.get("name")+"\nService address: "+d.get("address")+"\nPhone: "+d.get("phone")+"\nEmail: "+d.get("email")+"\nServices: "+services.join(", ")+"\nNotes: "+d.get("notes")+"\n";
+    window.location.href="mailto:"+TO+"?subject="+encodeURIComponent("Estimate request - "+d.get("name"))+"&body="+encodeURIComponent(body);
+    msg.textContent="Your email app should open with your request filled in. Press send to finish. You can also email us at "+TO+".";
+  });
+})();
+</script>
 </body>
 </html>
