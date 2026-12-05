@@ -43,3 +43,6 @@ footer.site a{color:#fff}.foot{display:grid;grid-template-columns:repeat(auto-fi
  .nav-toggle:checked~nav.main{display:flex}
  .hero.big{padding:64px 0}
 }
+.cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card.light{background:#fff;color:var(--ink);border-top:4px solid var(--lime)}.card.light h3{color:var(--navy)}
+.prose ul,.prose ol{padding-left:22px}
